@@ -932,6 +932,7 @@ input,select,textarea,.grid input,.grid select{
 .dv2-topbar .legacy-link{color:var(--muted);font-size:10.5px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--card)}
 .dv2-topbar .legacy-link:hover{color:var(--text);border-color:#c9d3e0}
 .dv2-topbar .theme-toggle-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:600;margin:0}
+.dv2-topbar .theme-toggle-btn{min-height:25px}   /* keeps the button at the height the removed old-system link gave it */
 
 /* ---------- Page header — page title strongest, helper text smallest ---------- */
 .dv2-page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
