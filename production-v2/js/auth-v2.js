@@ -34,9 +34,9 @@
 
  // ── Access (Security plan A): every page reads Production V2 data only after sign-in AND a role.
  // The role comes from the user's OWN prodV2_authorizedUsers/{email} document (one get, never a list):
- //   no document / active:false → "none" · role "viewer" → read only · role "editor" or no role → read + write
- // (the existing allowlist documents have no role and stay editors). Firestore Rules enforce the same.
- function roleOf(d){if(!d||d.active===false)return"none";const r=d.role==null?"editor":String(d.role);return r==="viewer"||r==="editor"?r:"none"}
+ //   no document / active:false → "none" · role "viewer" → read only · role "editor" → read + write · no role / any other value → "none"
+ // (collection-hardening build: every allowlist document needs an explicit role). Firestore Rules enforce the same.
+ function roleOf(d){if(!d||d.active===false)return"none";const r=d.role==null?"none":String(d.role);return r==="viewer"||r==="editor"?r:"none"}
  let accessRole=null;const accessWaiters=[];
  function domReady(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn,{once:true});else fn()}
  function fireAccess(role){accessRole=role;domReady(()=>{while(accessWaiters.length){try{accessWaiters.shift()(role)}catch(e){console.error(e)}}})}
